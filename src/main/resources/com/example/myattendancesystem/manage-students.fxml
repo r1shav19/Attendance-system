@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #f5f5f5;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.myattendancesystem.controller.ManageStudentsController">
+   <top>
+      <VBox style="-fx-background-color: #2c3e50;">
+         <children>
+            <Label fx:id="welcomeLabel" text="Manage Students" textFill="white">
+               <font>
+                  <Font name="Arial Bold" size="18.0" />
+               </font>
+               <padding>
+                  <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+               </padding>
+            </Label>
+            <HBox alignment="CENTER_RIGHT">
+               <children>
+                  <Button fx:id="backButton" mnemonicParsing="false" onAction="#handleBack" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Back to Dashboard">
+                     <font>
+                        <Font name="Arial" size="12.0" />
+                     </font>
+                  </Button>
+               </children>
+               <padding>
+                  <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+               </padding>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <SplitPane dividerPositions="0.4" orientation="VERTICAL">
+         <items>
+            <VBox spacing="15.0">
+               <children>
+                  <Label text="Add/Edit Student" textFill="#2c3e50">
+                     <font>
+                        <Font name="Arial Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <GridPane hgap="10.0" vgap="10.0">
+                     <columnConstraints>
+                        <ColumnConstraints hgrow="NEVER" minWidth="100.0" />
+                        <ColumnConstraints hgrow="ALWAYS" />
+                     </columnConstraints>
+                     <rowConstraints>
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                        <RowConstraints />
+                     </rowConstraints>
+                     <children>
+                        <Label text="Username:" textFill="#34495e" />
+                        <TextField fx:id="usernameField" promptText="Enter username" prefWidth="250.0" GridPane.columnIndex="1" />
+                        <Label text="Full Name:" textFill="#34495e" GridPane.rowIndex="1" />
+                        <TextField fx:id="fullNameField" promptText="Enter full name" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Email:" textFill="#34495e" GridPane.rowIndex="2" />
+                        <TextField fx:id="emailField" promptText="Enter email (optional)" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label text="Password:" textFill="#34495e" GridPane.rowIndex="3" />
+                        <PasswordField fx:id="passwordField" promptText="Enter password" prefWidth="250.0" GridPane.columnIndex="1" GridPane.rowIndex="3" />
+                     </children>
+                  </GridPane>
+                  <HBox spacing="10.0">
+                     <children>
+                        <Button fx:id="addStudentButton" mnemonicParsing="false" onAction="#handleAddStudent" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="Add Student">
+                           <font>
+                              <Font name="Arial Bold" size="12.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="updateStudentButton" mnemonicParsing="false" onAction="#handleUpdateStudent" style="-fx-background-color: #3498db; -fx-text-fill: white;" text="Update Selected">
+                           <font>
+                              <Font name="Arial Bold" size="12.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="deleteStudentButton" mnemonicParsing="false" onAction="#handleDeleteStudent" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Delete Selected">
+                           <font>
+                              <Font name="Arial Bold" size="12.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </HBox>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+            <VBox spacing="10.0">
+               <children>
+                  <Label text="Current Students" textFill="#2c3e50">
+                     <font>
+                        <Font name="Arial Bold" size="16.0" />
+                     </font>
+                  </Label>
+                  <TableView fx:id="studentsTable" onMouseClicked="#handleTableSelection" prefHeight="300.0">
+                     <columns>
+                        <TableColumn fx:id="usernameColumn" prefWidth="120.0" text="Username" />
+                        <TableColumn fx:id="fullNameColumn" prefWidth="150.0" text="Full Name" />
+                        <TableColumn fx:id="emailColumn" prefWidth="180.0" text="Email" />
+                        <TableColumn fx:id="roleColumn" prefWidth="80.0" text="Role" />
+                     </columns>
+                  </TableView>
+               </children>
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+            </VBox>
+         </items>
+      </SplitPane>
+   </center>
+</BorderPane>

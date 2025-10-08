@@ -1,0 +1,12 @@
+.root{
+    -fx-background-color:#111111;
+}
+.label{
+    -fx-font-size: 20;
+    -fx-font-family: "Franklin Gothic Demi";
+    -fx-alignment: center;
+
+}
+#titlelable{
+
+}
