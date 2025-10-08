@@ -1,0 +1,62 @@
+DB BROWSER FOR SQLITE - QUICK REFERENCE GUIDE
+============================================
+
+📁 DATABASE LOCATION:
+C:\Users\sinha\OneDrive\Desktop\myattendancesystem\attendance_system.db
+
+🔍 HOW TO VIEW YOUR DATA:
+
+1. OPEN DATABASE:
+   - Click "Open Database" button
+   - Navigate to: C:\Users\sinha\OneDrive\Desktop\myattendancesystem\
+   - Select: attendance_system.db
+   - Click "Open"
+
+2. BROWSE DATA TAB:
+   - Click "Browse Data" tab
+   - Select "users" from Table dropdown
+   - View all 7 user records
+
+3. EXECUTE SQL TAB:
+   - Click "Execute SQL" tab
+   - Type SQL queries in the text area
+   - Click "Execute SQL" button
+
+📊 EXPECTED DATA IN USERS TABLE:
+ID | Username  | Role     | Email                | Full Name
+---|-----------|----------|----------------------|------------------
+1  | admin     | TEACHER  | admin@school.com     | Administrator
+2  | student1  | STUDENT  | student1@school.com  | John Doe
+3  | student2  | STUDENT  | student2@school.com  | Jane Smith
+4  | student3  | STUDENT  | student3@school.com  | Bob Johnson
+5  | teacher1  | TEACHER  | teacher1@school.com  | Ms. Johnson
+6  | student4  | STUDENT  | student4@school.com  | Alice Brown
+7  | student5  | STUDENT  | student5@school.com  | Charlie Wilson
+
+🔍 USEFUL SQL QUERIES TO TRY:
+
+-- View all users
+SELECT * FROM users;
+
+-- Count users by role
+SELECT role, COUNT(*) as count FROM users GROUP BY role;
+
+-- View only students
+SELECT id, username, full_name, email FROM users WHERE role = 'STUDENT';
+
+-- View only teachers
+SELECT id, username, full_name, email FROM users WHERE role = 'TEACHER';
+
+-- View users created today
+SELECT * FROM users WHERE DATE(created_at) = DATE('now');
+
+📈 ATTENDANCE TABLE:
+- Initially empty
+- Will populate when you mark attendance through the application
+- Contains: id, student_id, teacher_id, date, session, status, remarks, created_at
+
+🎯 TIPS:
+- Use "Browse Data" tab for visual browsing
+- Use "Execute SQL" tab for custom queries
+- Right-click on tables for more options
+- Use "Export" to save data as CSV/JSON

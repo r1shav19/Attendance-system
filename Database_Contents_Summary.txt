@@ -1,0 +1,83 @@
+STUDENT ATTENDANCE MANAGEMENT SYSTEM - DATABASE CONTENTS
+========================================================
+
+Based on the DatabaseConnection.java file, here's what should be in your SQLite database:
+
+📋 USERS TABLE
+==============
+The users table contains the following sample data:
+
+ID | Username  | Role     | Email                | Full Name        | Created At
+---|-----------|----------|----------------------|------------------|-------------------
+1  | admin     | TEACHER  | admin@school.com     | Administrator    | [Current Timestamp]
+2  | student1  | STUDENT  | student1@school.com  | John Doe         | [Current Timestamp]
+3  | student2  | STUDENT  | student2@school.com  | Jane Smith       | [Current Timestamp]
+4  | student3  | STUDENT  | student3@school.com  | Bob Johnson      | [Current Timestamp]
+5  | teacher1  | TEACHER  | teacher1@school.com  | Ms. Johnson      | [Current Timestamp]
+6  | student4  | STUDENT  | student4@school.com  | Alice Brown      | [Current Timestamp]
+7  | student5  | STUDENT  | student5@school.com  | Charlie Wilson   | [Current Timestamp]
+
+📊 ATTENDANCE TABLE
+===================
+The attendance table structure is:
+- id (Primary Key)
+- student_id (Foreign Key to users.id)
+- teacher_id (Foreign Key to users.id)
+- date (Date of attendance)
+- session (Session name like "Morning Session")
+- status (PRESENT or ABSENT)
+- remarks (Optional text)
+- created_at (Timestamp)
+
+Initially, this table will be empty until you start marking attendance through the application.
+
+🔐 DEFAULT LOGIN CREDENTIALS
+============================
+All users have the same password: "1216985755" (hashed)
+
+To test the application:
+- Teacher Login: admin / password
+- Student Login: student1 / password
+- Student Login: student2 / password
+- etc.
+
+📈 EXPECTED STATISTICS
+======================
+- Total Users: 7 (1 admin + 1 teacher + 5 students)
+- Teachers: 2 (admin + teacher1)
+- Students: 5 (student1-student5)
+- Attendance Records: 0 (initially empty)
+
+🏗️ DATABASE SCHEMA
+==================
+The database uses the following structure:
+
+USERS TABLE:
+- id INTEGER PRIMARY KEY AUTOINCREMENT
+- username VARCHAR(50) UNIQUE NOT NULL
+- password VARCHAR(255) NOT NULL
+- role VARCHAR(20) NOT NULL CHECK (role IN ('TEACHER', 'STUDENT'))
+- email VARCHAR(100)
+- full_name VARCHAR(100) NOT NULL
+- created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+
+ATTENDANCE TABLE:
+- id INTEGER PRIMARY KEY AUTOINCREMENT
+- student_id INTEGER NOT NULL
+- teacher_id INTEGER NOT NULL
+- date DATE NOT NULL
+- session VARCHAR(50) NOT NULL
+- status VARCHAR(20) NOT NULL CHECK (status IN ('PRESENT', 'ABSENT'))
+- remarks TEXT
+- created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+- FOREIGN KEY (student_id) REFERENCES users (id)
+- FOREIGN KEY (teacher_id) REFERENCES users (id)
+
+🔍 HOW TO VIEW THE DATA
+=======================
+1. Use the ShowDatabaseData.java program I created
+2. Use any SQLite browser tool
+3. Use the SQL queries in view_database.sql
+4. Run the application and check the data through the UI
+
+The database file is located at: attendance_system.db (20KB file)
